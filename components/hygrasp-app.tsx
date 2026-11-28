@@ -60,6 +60,7 @@ export default function HygraspApp() {
   const [studentView, setStudentView] = useState(false)
   const [shared, setShared] = useState(false)
   const [meter, setMeter] = useState(0)
+  const [meterReady, setMeterReady] = useState(false)
   const recordingStartedAt = useRef<number | null>(null)
   const recorder = useRef<MediaRecorder | null>(null)
   const stream = useRef<MediaStream | null>(null)
@@ -78,6 +79,7 @@ export default function HygraspApp() {
     stream.current = null
     analyser.current?.disconnect()
     analyser.current = null
+    setMeterReady(false)
     void audioContext.current?.close()
     audioContext.current = null
     recordingStartedAt.current = null
@@ -114,7 +116,7 @@ export default function HygraspApp() {
   }, [screen])
 
   useEffect(() => {
-    if (screen !== 'recording' || !analyser.current) return
+    if (screen !== 'recording' || !meterReady || !analyser.current) return
     const data = new Uint8Array(analyser.current.fftSize)
     const draw = () => {
       if (!analyser.current) return
@@ -125,7 +127,7 @@ export default function HygraspApp() {
     }
     draw()
     return () => { if (raf.current) cancelAnimationFrame(raf.current) }
-  }, [screen, micError])
+  }, [screen, micError, meterReady])
 
   const beginCapture = async (demo = false) => {
     setMicError('')
@@ -156,11 +158,13 @@ export default function HygraspApp() {
       recordingStartedAt.current = Date.now()
       const context = new AudioContext()
       audioContext.current = context
+      await context.resume()
       const source = context.createMediaStreamSource(liveStream)
       const meterNode = context.createAnalyser()
       meterNode.fftSize = 256
       source.connect(meterNode)
       analyser.current = meterNode
+      setMeterReady(true)
     } catch (error) {
       const name = error instanceof DOMException ? error.name : ''
       setMicError(name === 'NotAllowedError' || name === 'PermissionDeniedError'
