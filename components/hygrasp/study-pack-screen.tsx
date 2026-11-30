@@ -160,7 +160,7 @@ export default function StudyPackScreen({ onShare }: { onShare: () => void }) {
             className={cn(
               "hygrasp-study-tab flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition-colors",
               tab === t.value
-                ? "bg-accent-foreground text-primary-foreground"
+                ? "bg-sky-200 text-accent-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
