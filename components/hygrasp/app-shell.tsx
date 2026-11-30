@@ -16,13 +16,13 @@ export default function AppShell({
   sidebar?: ReactNode;
 }) {
   return (
-    <div className="min-h-dvh bg-gradient-to-b from-sky-100 via-background to-background sm:px-6 sm:py-8 lg:flex lg:p-0">
+    <div className="hygrasp-shell min-h-dvh bg-gradient-to-b from-sky-100 via-background to-background sm:px-6 sm:py-8 lg:flex lg:p-0">
       {sidebar && (
-        <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col border-r border-sky-200/60 bg-card/60 p-6 backdrop-blur-md lg:flex">
+        <aside className="hygrasp-sidebar sticky top-0 hidden h-dvh w-72 shrink-0 flex-col border-r border-sky-200/60 bg-card/60 p-6 backdrop-blur-md lg:flex">
           {sidebar}
         </aside>
       )}
-      <div className="relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col overflow-x-clip bg-background sm:min-h-[calc(100dvh-4rem)] sm:rounded-[44px] sm:shadow-[0_40px_80px_-32px_oklch(0.55_0.1_232/0.35)] sm:ring-1 sm:ring-sky-200/70 lg:min-h-dvh lg:max-w-none lg:flex-1 lg:rounded-none lg:bg-transparent lg:shadow-none lg:ring-0">
+      <div className="hygrasp-content relative mx-auto flex min-h-dvh w-full max-w-[440px] flex-col overflow-x-clip bg-background sm:min-h-[calc(100dvh-4rem)] sm:rounded-[44px] sm:shadow-[0_40px_80px_-32px_oklch(0.55_0.1_232/0.35)] sm:ring-1 sm:ring-sky-200/70 lg:min-h-dvh lg:max-w-none lg:flex-1 lg:rounded-none lg:bg-transparent lg:shadow-none lg:ring-0">
         <main className={`hygrasp-main mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-6 pt-5 sm:px-5 lg:px-10 lg:py-8 ${nav ? "hygrasp-main-with-nav" : ""}`}>
           {children}
         </main>
@@ -40,7 +40,7 @@ export function TopBar({
   right?: ReactNode;
 }) {
   return (
-    <header className="flex items-center justify-between px-1 pb-4 lg:justify-end lg:pb-6">
+    <header className="hygrasp-topbar flex items-center justify-between px-1 pb-4 lg:justify-end lg:pb-6">
       <button
         type="button"
         onClick={onLogoClick}

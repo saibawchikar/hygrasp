@@ -65,7 +65,7 @@ export function SideNav({
         })}
       </nav>
 
-      <div className="mt-auto space-y-4">{footer}</div>
+      <div className="hygrasp-sidebar-footer mt-auto space-y-4">{footer}</div>
     </div>
   );
 }
