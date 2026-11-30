@@ -130,3 +130,15 @@ body { background: #e5e9ed; color: var(--foreground); }
   .art-card-pack > span:last-child { font-size: 7px; }
   .flow-strip { border-color: #cfd7dd; }
 }
+
+.home-art { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+.art-card { position: relative; inset: auto; min-width: 0; width: auto; height: auto; }
+.art-card-class { grid-column: 1; grid-row: 1; }
+.art-card-lesson { grid-column: 2; grid-row: 1 / span 2; }
+.art-card-pack { grid-column: 1; grid-row: 2; }
+
+@media (max-width: 720px) {
+  .home-art { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 8px; padding: 8px; }
+  .art-card { padding: 11px; overflow: hidden; }
+  .art-card-lesson { padding: 16px 12px; }
+}
