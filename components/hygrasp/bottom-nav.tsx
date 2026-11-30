@@ -35,7 +35,7 @@ export function SideNav({
         className="w-fit cursor-pointer disabled:cursor-default"
         aria-label="Hygrasp home"
       >
-        <img src="/hygrasp-logo.png" alt="Hygrasp" width={389} height={127} className="h-9 w-auto" />
+        <img src="/hygrasp-logo-transparent.png" alt="Hygrasp" width={1230} height={420} className="h-9 w-auto" />
       </button>
 
       <nav className="flex flex-col gap-1.5">

@@ -49,11 +49,11 @@ export function TopBar({
         aria-label="Hygrasp home"
       >
         <img
-          src="/hygrasp-logo.png"
+          src="/hygrasp-logo-transparent.png"
           alt="Hygrasp"
-          width={389}
-          height={127}
-          className="h-8 w-auto"
+          width={1230}
+          height={420}
+          className="h-9 w-auto"
         />
       </button>
       {right}
