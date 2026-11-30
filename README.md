@@ -4,11 +4,21 @@ A voice-first classroom learning prototype. The original teacher recording stays
 
 ## Run locally
 
-Install dependencies with `npm install`, then start the development server with `npm run dev`.
+Install dependencies with `pnpm install`, then start the development server with `pnpm dev` at [http://localhost:3000](http://localhost:3000). The app needs no environment variables or external services; `.env.example` is provided for reference.
 
-## Build
+## Run with Docker
 
-Run `npm run build` to create the static production bundle in `dist/`.
+With Docker Engine and the Compose plugin installed, run:
+
+```sh
+docker compose up --build
+```
+
+Open [http://localhost:3000](http://localhost:3000). Compose builds the static production bundle and serves it on port `3000`; no `.env` file or secrets are needed. Stop it with `Ctrl+C` (or run `docker compose down`).
+
+## Production build
+
+Run `pnpm build` to create the static production bundle in `dist/`.
 
 ## Demo flow
 
