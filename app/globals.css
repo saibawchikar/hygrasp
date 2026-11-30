@@ -169,6 +169,23 @@ body { background: var(--background); color: var(--foreground); }
   .hygrasp-bottom-nav > nav { padding-top: 8px; padding-bottom: 8px; }
 }
 
+@media (max-width: 360px) {
+  .hygrasp-hero-cta {
+    gap: 8px;
+    padding-left: 8px;
+  }
+
+  .hygrasp-hero-cta > div:first-child {
+    display: none;
+  }
+
+  .hygrasp-start-button {
+    width: 100%;
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 @media (orientation: landscape) and (min-width: 600px) and (max-height: 600px) {
   .hygrasp-shell {
     display: flex;
