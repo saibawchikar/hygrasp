@@ -111,3 +111,29 @@ button:focus-visible, a:focus-visible { outline-color: var(--ring); }
 .shared-check { color: #4f8791; background: var(--blue-soft); box-shadow: 0 0 0 11px rgba(183,231,239,.22); }
 .student-avatars span, .student-avatars span:nth-child(2), .student-avatars span:nth-child(3), .student-avatars span:nth-child(4), .student-avatars span:last-child { color: #506065; border-color: var(--cream); background: #edf6f7; }
 @keyframes pulse-blue { 0%,100% { box-shadow: 0 0 0 0 rgba(131,203,215,.32); } 50% { box-shadow: 0 0 0 5px rgba(131,203,215,0); } }
+
+@media (max-width: 720px) {
+  .app-shell { background: linear-gradient(180deg, #f1fafb 0, #fff 42%, #f8fbfb 100%); }
+  .topbar { border-bottom-color: #e6f0f1; background: rgba(255,255,255,.94); }
+  .home-layout { padding: 18px 14px 20px; }
+  .home-main { gap: 12px; }
+  .home-copy { padding: 18px 15px 17px; border: 1px solid #e5f0f1; border-radius: 20px; background: rgba(255,255,255,.96); box-shadow: 0 10px 26px rgba(54,101,109,.07); }
+  .course-line { margin: 17px 0 13px; }
+  .home-copy h1 { font-size: clamp(42px, 13vw, 50px); }
+  .home-subtitle { margin: 10px 0 18px; font-size: 13px; }
+  .start-row { flex-wrap: wrap; gap: 9px 13px; }
+  .primary-button { min-height: 44px; border-radius: 11px; }
+  .private-line { margin-top: 15px; font-size: 9px; }
+  .home-art { height: 205px; margin: 0; border: 1px solid #e1f0f2; border-radius: 20px; background: radial-gradient(ellipse at 50% 48%, rgba(183,231,239,.52), rgba(226,244,247,.62) 42%, #f7fcfc 78%); }
+  .ring-one { width: 158px; height: 158px; }
+  .ring-two { width: 220px; height: 220px; }
+  .art-core { width: 70px; height: 70px; border-radius: 21px; }
+  .orbit { padding: 7px 9px; font-size: 7px; }
+  .orbit-top { top: 21px; left: 15%; }
+  .orbit-right { right: 5%; }
+  .orbit-bottom { left: 10%; bottom: 24px; }
+  .art-caption { right: 5%; bottom: 13px; font-size: 8px; }
+  .spark-one { top: 25px; right: 21%; }
+  .spark-two { bottom: 27px; right: 20%; }
+  .flow-strip { margin-top: 18px; padding: 15px 2px; }
+}
